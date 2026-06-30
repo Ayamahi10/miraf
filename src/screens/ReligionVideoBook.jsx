@@ -6,11 +6,11 @@
  * Audio: comes directly from video4.mp4 (not muted, no TTS).
  *
  * Text (in order spoken in the video):
- *   S1 title : اتعاون مع غيري
- *   S2       : التعاون ينشر المحبة بين الناس.
- *   S3       : في التعاون أجر عظيم.
- *   S4 ayah  : وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى
- *              وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ
+ *   S1: أَتَعَاوَنُ مَعَ غَيْرِي.
+ *   S2: التَّعَاوُنُ يَنْشُرُ الْمَحَبَّةَ بَيْنَ النَّاسِ.
+ *   S3: فِي التَّعَاوُنِ أَجْرٌ عَظِيمٌ.
+ *   S4: قَالَ اللَّهُ تَعَالَى: ﴿وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى
+ *       وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ﴾
  *
  * 18 words across 10.006 s ≈ 0.56 s per word.
  * Distribution:
@@ -27,41 +27,44 @@ import { C, S } from "../theme";
 import { Header } from "../components/ui";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// DATA
+// DATA  — fully vowelized text, 4 sentences, 21 words across 10.006 s
 // ─────────────────────────────────────────────────────────────────────────────
 const VIDEO_SRC      = "/video4.mp4";
 const VIDEO_DURATION = 10.006;
 
 const WORDS = [
-  // S1 — اتعاون مع غيري
-  { id: "w1",  sid: "s1", w: "اتعاون",                              t: 0.0  },
-  { id: "w2",  sid: "s1", w: "مع",                                   t: 0.8  },
-  { id: "w3",  sid: "s1", w: "غيري",                                 t: 1.3  },
-  // S2 — التعاون ينشر المحبة بين الناس
-  { id: "w4",  sid: "s2", w: "التعاون",                              t: 2.0  },
-  { id: "w5",  sid: "s2", w: "ينشر",                                 t: 2.7  },
-  { id: "w6",  sid: "s2", w: "المحبة",                               t: 3.2  },
-  { id: "w7",  sid: "s2", w: "بين",                                  t: 3.8  },
-  { id: "w8",  sid: "s2", w: "الناس",                                t: 4.2  },
-  // S3 — في التعاون أجر عظيم
-  { id: "w9",  sid: "s3", w: "في",                                   t: 4.8  },
-  { id: "w10", sid: "s3", w: "التعاون",                              t: 5.2  },
-  { id: "w11", sid: "s3", w: "أجر",                                  t: 5.7  },
-  { id: "w12", sid: "s3", w: "عظيم",                                 t: 6.2  },
-  // S4 — الآية الكريمة
-  { id: "w13", sid: "s4", w: "وَتَعَاوَنُوا",                        t: 6.6  },
-  { id: "w14", sid: "s4", w: "عَلَى الْبِرِّ",                       t: 7.1  },
-  { id: "w15", sid: "s4", w: "وَالتَّقْوَى",                         t: 7.6  },
-  { id: "w16", sid: "s4", w: "وَلَا تَعَاوَنُوا",                    t: 8.1  },
-  { id: "w17", sid: "s4", w: "عَلَى الْإِثْمِ",                      t: 8.7  },
-  { id: "w18", sid: "s4", w: "وَالْعُدْوَانِ",                       t: 9.3  },
+  // S1 — أَتَعَاوَنُ مَعَ غَيْرِي
+  { id: "w1",  sid: "s1", w: "أَتَعَاوَنُ",                           t: 0.0  },
+  { id: "w2",  sid: "s1", w: "مَعَ",                                    t: 0.8  },
+  { id: "w3",  sid: "s1", w: "غَيْرِي.",                                t: 1.3  },
+  // S2 — التَّعَاوُنُ يَنْشُرُ الْمَحَبَّةَ بَيْنَ النَّاسِ
+  { id: "w4",  sid: "s2", w: "التَّعَاوُنُ",                           t: 2.0  },
+  { id: "w5",  sid: "s2", w: "يَنْشُرُ",                               t: 2.7  },
+  { id: "w6",  sid: "s2", w: "الْمَحَبَّةَ",                           t: 3.2  },
+  { id: "w7",  sid: "s2", w: "بَيْنَ",                                  t: 3.8  },
+  { id: "w8",  sid: "s2", w: "النَّاسِ.",                               t: 4.2  },
+  // S3 — فِي التَّعَاوُنِ أَجْرٌ عَظِيمٌ
+  { id: "w9",  sid: "s3", w: "فِي",                                     t: 4.8  },
+  { id: "w10", sid: "s3", w: "التَّعَاوُنِ",                           t: 5.2  },
+  { id: "w11", sid: "s3", w: "أَجْرٌ",                                  t: 5.8  },
+  { id: "w12", sid: "s3", w: "عَظِيمٌ.",                                t: 6.3  },
+  // S4 — قَالَ اللَّهُ تَعَالَى + الآية
+  { id: "w13", sid: "s4", w: "قَالَ",                                   t: 6.7  },
+  { id: "w14", sid: "s4", w: "اللَّهُ",                                 t: 7.0  },
+  { id: "w15", sid: "s4", w: "تَعَالَى:",                               t: 7.3  },
+  { id: "w16", sid: "s4", w: "﴿وَتَعَاوَنُوا",                         t: 7.6  },
+  { id: "w17", sid: "s4", w: "عَلَى الْبِرِّ",                         t: 8.0  },
+  { id: "w18", sid: "s4", w: "وَالتَّقْوَى",                           t: 8.4  },
+  { id: "w19", sid: "s4", w: "وَلَا تَعَاوَنُوا",                      t: 8.8  },
+  { id: "w20", sid: "s4", w: "عَلَى الْإِثْمِ",                        t: 9.2  },
+  { id: "w21", sid: "s4", w: "وَالْعُدْوَانِ﴾",                        t: 9.6  },
 ];
 
 const SENTENCES = [
-  { id: "s1", t: 0.0 },
-  { id: "s2", t: 2.0 },
-  { id: "s3", t: 4.8 },
-  { id: "s4", t: 6.6 },
+  { id: "s1", t: 0.0, tts: "أَتَعَاوَنُ مَعَ غَيْرِي." },
+  { id: "s2", t: 2.0, tts: "التَّعَاوُنُ يَنْشُرُ الْمَحَبَّةَ بَيْنَ النَّاسِ." },
+  { id: "s3", t: 4.8, tts: "فِي التَّعَاوُنِ أَجْرٌ عَظِيمٌ." },
+  { id: "s4", t: 6.7, tts: "قَالَ اللَّهُ تَعَالَى: وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ." },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -284,7 +287,7 @@ export function ReligionVideoBook({ onBack }) {
           {videoError ? (
             <div style={{ height: 200, background: "linear-gradient(135deg,#0D2D6B,#1a4a9e)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10 }}>
               <div style={{ fontSize: 48 }}>🎬</div>
-              <div style={{ color: "rgba(255,255,255,0.8)", fontSize: 13, fontFamily: "'Cairo','Segoe UI',sans-serif" }}>أحب ديني — التعاون</div>
+              <div style={{ color: "rgba(255,255,255,0.8)", fontSize: 13, fontFamily: "'Cairo','Segoe UI',sans-serif" }}>أَحُبُّ دِينِي — التَّعَاوُنُ</div>
             </div>
           ) : (
             <video
@@ -357,9 +360,9 @@ export function ReligionVideoBook({ onBack }) {
 
         {/* Quranic verse display card */}
         <div style={{ marginTop: 16, background: `linear-gradient(135deg,${C.navy},#1a4a9e)`, borderRadius: 16, padding: "18px 20px", textAlign: "center", boxShadow: "0 4px 20px rgba(13,45,107,0.3)" }}>
-          <div style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", fontFamily: "'Cairo','Segoe UI',sans-serif", marginBottom: 8 }}>قال الله تعالى</div>
+          <div style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", fontFamily: "'Cairo','Segoe UI',sans-serif", marginBottom: 8 }}>قَالَ اللَّهُ تَعَالَى</div>
           <div style={{ fontSize: 15, fontWeight: 700, color: C.white, fontFamily: "'Cairo','Segoe UI',sans-serif", lineHeight: 2.2, direction: "rtl" }}>
-            وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ
+            ﴿وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ﴾
           </div>
           <div style={{ fontSize: 11, color: "rgba(255,255,255,0.45)", fontFamily: "'Cairo','Segoe UI',sans-serif", marginTop: 8 }}>
             (سورة المائدة، الآية: 02)
